@@ -1,5 +1,4 @@
-
-  "framework": null,
+{"framework": null,
   "buildCommand": "echo Build OK",
   "installCommand": "npm ci",
   "outputDirectory": "public",
