@@ -1,14 +1,20 @@
-name: Verify devis attachments
+name: Verify preproduction
 on:
   push:
     branches:
-      - feature/devis-photos-pdf-20261124
+      - preprod-menu-unique
+      - feature/pf-editeur-visuel
+      - 'repair/**'
   pull_request:
     paths:
-      - 'api/devis.js'
-      - 'lib/quote-document.cjs'
-      - 'tests/devis-attachments.test.cjs'
-      - 'public/index.html'
+      - 'api/**'
+      - 'lib/**'
+      - 'tests/**'
+      - 'public/**'
+      - 'package*.json'
+      - 'vercel.json'
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -16,9 +22,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: node --check api/devis.js
       - run: node --check lib/quote-document.cjs
-      - run: node --test tests/devis-attachments.test.cjs
+      - run: node --test --test-timeout=10000 tests/*.test.cjs

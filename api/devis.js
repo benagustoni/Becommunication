@@ -34,7 +34,7 @@ function parseQuote(body) {
   const p = {
     name: cleanString(body.name, 160, true),
     telephone: cleanString(body.telephone, 80, true),
-    email: cleanString(body.email, 254),
+    email: cleanString(body.email, 254, true),
     service: cleanString(body.service, 160, true),
     description: cleanString(body.description, 12000, true),
     pieces: cleanString(body.pieces, 40),
@@ -213,7 +213,16 @@ module.exports = async function devis(req, res) {
     'https://app.pfnettoyage.ch',
     'https://application.pfnettoyage.ch',
     'https://www.pfnettoyage.ch',
+    'https://pfnettoyage.ch',
   ]);
+  // Trust the platform's exact deployment URLs, never a client-supplied Host or
+  // X-Forwarded-Host value and never every project on *.vercel.app.
+  for (const variable of ['VERCEL_URL', 'VERCEL_BRANCH_URL']) {
+    const hostname = process.env[variable] || '';
+    if (/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i.test(hostname)) {
+      allowedOrigins.add('https://' + hostname.toLowerCase());
+    }
+  }
   if (allowedOrigins.has(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
@@ -227,6 +236,16 @@ module.exports = async function devis(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, error: 'method_not_allowed' });
+  }
+  // CORS response headers alone do not stop a simple cross-site POST from
+  // sending mail. Check the origin before parsing data or doing any work.
+  if (origin && !allowedOrigins.has(origin)) {
+    return res.status(403).json({ ok: false, error: 'forbidden_origin' });
+  }
+  const contentType = String(req.headers && req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+  // Reject simple text/plain and HTML form submissions before any mail work.
+  if (contentType !== 'application/json') {
+    return res.status(415).json({ ok: false, error: 'unsupported_media_type' });
   }
   let body = req.body;
   let p;
