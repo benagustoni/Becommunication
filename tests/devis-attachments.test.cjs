@@ -21,7 +21,7 @@ async function fixture(fn){
  let handler;
  try{handler=require(handlerPath);}finally{Module._load=load;}
  async function invoke(body){
-  const req={method:'POST',body,headers:{'x-forwarded-for':'192.0.2.'+Math.floor(Math.random()*200+20)}};
+  const req={method:'POST',body,headers:{'content-type':'application/json','x-forwarded-for':'192.0.2.'+Math.floor(Math.random()*200+20)}};
   const res={setHeader(){},status(code){this.statusCode=code;return this;},json(obj){this.body=obj;return this;}};
   await handler(req,res);return res;
  }

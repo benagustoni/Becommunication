@@ -1,4 +1,4 @@
-
+{
   "framework": null,
   "buildCommand": "echo Build OK",
   "installCommand": "npm ci",
@@ -47,5 +47,6 @@
         }
       ]
     }
-  ]
+  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }
