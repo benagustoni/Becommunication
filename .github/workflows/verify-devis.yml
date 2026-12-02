@@ -1,12 +1,15 @@
 name: Verify preproduction
 on:
+  workflow_dispatch:
   push:
     branches:
+      - main
       - preprod-menu-unique
       - feature/pf-editeur-visuel
       - 'repair/**'
   pull_request:
     paths:
+      - '.github/workflows/verify-devis.yml'
       - 'api/**'
       - 'lib/**'
       - 'tests/**'
@@ -24,6 +27,8 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Validate deployment JSON
+        run: node -e "for (const file of ['vercel.json', 'package.json', 'package-lock.json']) { JSON.parse(require('node:fs').readFileSync(file, 'utf8')); console.log(file + ' valid'); }"
       - run: npm ci --ignore-scripts
       - run: node --check api/devis.js
       - run: node --check lib/quote-document.cjs
