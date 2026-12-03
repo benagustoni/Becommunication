@@ -31,58 +31,78 @@ module.exports = function handler(req, res) {
     txt(label,L,86,440,9.2,'#D9E2EC','Helvetica');
     rule(785);
     txt('PF NETTOYAGE  |  SUISSE ROMANDE',L,797,340,8,MID,'Helvetica-Bold');
-    txt('VERSION DU 3 DÉCEMBRE 2026',L,813,340,7.2,MID,'Helvetica');
+    txt('VERSION DU 3 DÉCEMBRE 2026 - V2',L,813,340,7.2,MID,'Helvetica');
     txt(String(num).padStart(2,'0')+' / 02',477,797,65,8,MID,'Helvetica',{align:'right'});
   }
   function heading(title,y){doc.rect(L,y,3,18).fill(G);txt(title,L+13,y,460,13,N,'Helvetica-Bold');}
   function box(x,y,w,h,fill=PALE){doc.roundedRect(x,y,w,h,8).fill(fill);doc.roundedRect(x,y,w,h,8).lineWidth(.7).strokeColor(BORDER).stroke();}
   function row(t,desc,y){
-    box(L,y,CW,53,PALE);
-    doc.rect(L,y,5,53).fill(G);
+    box(L,y,CW,49,PALE);
+    doc.rect(L,y,5,49).fill(G);
     txt(t,L+18,y+10,178,10.3,N,'Helvetica-Bold');
     txt(desc,L+199,y+9,276,9.4,INK);
   }
 
   // PAGE 1 - Services et aperçu client
-  pageBase(1,'GUIDE DES INTERVENTIONS URGENTES / PRÉSENTATION DES PRESTATIONS');
+  pageBase(1,'GUIDE DES INTERVENTIONS URGENTES / CONTACTS & PRESTATIONS');
   txt('INTERVENTIONS URGENTES',L,138,CW,24,N,'Helvetica-Bold');
   txt('Un service prioritaire, une intervention encadrée.',L,174,CW,11,G,'Helvetica-Bold');
-  txt('PF Nettoyage propose des interventions urgentes en Suisse romande pour les déménagements, le nettoyage, les fins de bail, les débarras et les évacuations. Les demandes peuvent être transmises 7 jours sur 7, sous réserve de disponibilité, de sécurité et des dispositions légales applicables.',L,210,CW,10.4,INK,'Helvetica',{lineGap:4});
-  heading('DOMAINES D’INTERVENTION',285);
-  row('Déménagement','Départ imprévu, déménagement anticipé ou logement à libérer rapidement.',319);
-  row('Nettoyage & entretien','Après sinistre, dégât d’eau ou remise en état urgente.',379);
-  row('Nettoyage de fin de bail','État des lieux imminent ou remise rapide des clés.',439);
-  row('Débarras & évacuation','Évacuation d’encombrants et libération de locaux.',499);
-  row('Déménagement + débarras','Transport de meubles, évacuation des objets et nettoyage final.',559);
-  box(L,642,CW,94,PALE);
-  txt('IMPORTANT',L+16,656,CW-32,10.3,N,'Helvetica-Bold');
-  txt('Une demande qualifiée d’urgente par le client ne constitue pas automatiquement une urgence légale autorisant le travail de nuit, du dimanche ou des jours fériés.',L+16,677,CW-32,9.6,INK);
+  doc.roundedRect(L,196,CW,116,8).fill(N2);
+  txt('BESOIN D’UNE INTERVENTION RAPIDE ?',L+16,209,CW-32,14,WHITE,'Helvetica-Bold');
+  txt('TÉLÉPHONE',L+16,235,210,8.8,'#D5E7F7','Helvetica-Bold');
+  txt('+41 79 967 02 95',L+16,251,218,16,WHITE,'Helvetica-Bold',{link:'tel:+41799670295'});
+  txt('Contacter par WhatsApp',300,236,225,10.8,WHITE,'Helvetica-Bold',{link:'https://wa.me/41799670295'});
+  txt('devis@pfnettoyage.ch',300,258,225,11,WHITE,'Helvetica-Bold',{link:'mailto:devis@pfnettoyage.ch'});
+  txt('Demandes possibles 7j/7. Intervention après confirmation.',L+16,287,CW-32,9.8,'#DCE6F0');
+  txt('Nettoyage, fin de bail, débarras, évacuation et déménagement en Suisse romande. Des prestations peuvent être combinées selon votre besoin, sous réserve de disponibilité et de sécurité.',L,329,CW,10.2,INK,'Helvetica',{lineGap:3});
+  heading('SITUATIONS PRISES EN CHARGE',380);
+  row('Fin de bail imminente','État des lieux proche ou remise rapide des clés.',410);
+  row('Sinistre / dégât d’eau','Nettoyage et remise en état, après vérification des conditions de sécurité.',464);
+  row('Débarras urgent','Évacuation d’encombrants et libération de locaux.',518);
+  row('Déménagement imprévu','Départ imprévu ou logement à libérer rapidement.',572);
+  row('Prestations combinées','Transport de meubles, débarras et nettoyage final selon le besoin.',626);
+  box(L,698,CW,65,PALE);
+  txt('IMPORTANT',L+16,708,CW-32,9.4,N,'Helvetica-Bold');
+  txt('Une demande qualifiée d’urgente par le client ne constitue pas automatiquement une urgence légale autorisant le travail de nuit, du dimanche ou des jours fériés.',L+16,726,CW-32,9,INK);
 
   // PAGE 2 - Règlement, demandes et contacts
   pageBase(2,'GUIDE DES INTERVENTIONS URGENTES / CONDITIONS D’INTERVENTION');
-  txt('RÈGLEMENT & PRISE EN CHARGE',L,138,CW,21,N,'Helvetica-Bold');
-  txt('Des règles claires pour chaque intervention.',L,170,CW,10.8,G,'Helvetica-Bold');
-  heading('LES 5 CONDITIONS ESSENTIELLES',210);
+  txt('VOTRE DEMANDE, EN 3 ÉTAPES',L,138,CW,21,N,'Helvetica-Bold');
+  txt('Devis gratuit et sans engagement.',L,172,CW,11,G,'Helvetica-Bold');
+  const steps=[
+    ['01','Décrire le besoin','Précisez la prestation, le lieu, la situation et le créneau souhaité.'],
+    ['02','Recevoir une proposition','Nous vérifions les disponibilités et vous présentons une proposition.'],
+    ['03','Confirmer l’intervention','Validez les prestations, le prix et le créneau avec PF Nettoyage.']
+  ];
+  const stepW=(CW-24)/3;
+  steps.forEach(([n,title,description],i)=>{
+    const x=L+i*(stepW+12);
+    box(x,209,stepW,108,PALE);
+    txt(n,x+13,221,stepW-26,16,G,'Helvetica-Bold');
+    txt(title,x+13,246,stepW-26,9.7,N,'Helvetica-Bold');
+    txt(description,x+13,268,stepW-26,9.1,INK);
+  });
+  heading('LES 5 CONDITIONS ESSENTIELLES',337);
   const conditions=[
-    ['01  DEMANDE PRIORITAIRE','La demande est examinée selon son urgence réelle et les disponibilités de PF Nettoyage.'],
+    ['01  DISPONIBILITÉS & PRIORITÉ','Demandes possibles 7j/7. La prise en charge dépend de l’urgence réelle, des disponibilités et des conditions de sécurité.'],
     ['02  CONFIRMATION OBLIGATOIRE','L’intervention est confirmée après validation des disponibilités par PF Nettoyage et accord du client sur les prestations, le prix et le créneau.'],
-    ['03  TARIFS & DEVIS','Les prestations, les frais de déplacement et les majorations éventuelles sont communiqués au client pour accord avant l’intervention.'],
-    ['04  TRAVAIL DE NUIT & DIMANCHE','Les autorisations, dérogations ou exemptions applicables doivent être vérifiées avant toute planification.'],
+    ['03  TARIFS & DEVIS','Le devis est gratuit et sans engagement. Prestations, frais de déplacement et majorations éventuelles sont annoncés pour accord avant l’intervention.'],
+    ['04  TRAVAIL DE NUIT, DIMANCHE & JOURS FÉRIÉS','Les autorisations, dérogations ou exemptions applicables doivent être vérifiées avant toute planification.'],
     ['05  SÉCURITÉ & ACCÈS','Vérification des accès, du stationnement, de la manutention, des équipements et des conditions sur place.']
   ];
-  let y=244;
+  let y=367;
   for(const [n,d] of conditions){
-    box(L,y,CW,61,PALE);
-    txt(n,L+15,y+9,CW-30,9.7,N,'Helvetica-Bold');
-    txt(d,L+15,y+28,CW-30,9.35,INK);
-    y+=69;
+    box(L,y,CW,53,PALE);
+    txt(n,L+15,y+8,CW-30,9.5,N,'Helvetica-Bold');
+    txt(d,L+15,y+25,CW-30,9.1,INK);
+    y+=61;
   }
-  heading('POUR UNE DEMANDE URGENTE',609);
-  txt('Merci d’indiquer la prestation souhaitée, le lieu exact de l’intervention, la situation rencontrée ainsi que la date et le créneau horaire souhaités. Notre équipe vous recontacte pour confirmer les possibilités.',L,639,CW,9.7,INK);
+  txt('Une demande ne réserve pas automatiquement un créneau.',L,676,CW,9.1,MID);
   doc.roundedRect(L,697,CW,63,8).fill(N2);
   txt('CONTACT PRIORITAIRE',L+15,706,160,9.2,'#D5E7F7','Helvetica-Bold');
-  txt('+41 79 967 02 95  /  WhatsApp',L+15,723,270,11.1,WHITE,'Helvetica-Bold');
-  txt('devis@pfnettoyage.ch',343,716,182,9.3,WHITE,'Helvetica-Bold',{align:'right'});
-  txt('www.pfnettoyage.ch',343,734,182,8.9,'#DCE6F0','Helvetica',{align:'right'});
+  txt('+41 79 967 02 95',L+15,724,190,11.1,WHITE,'Helvetica-Bold',{link:'tel:+41799670295'});
+  txt('WhatsApp',265,724,70,10.3,WHITE,'Helvetica-Bold',{link:'https://wa.me/41799670295'});
+  txt('devis@pfnettoyage.ch',343,716,182,9.3,WHITE,'Helvetica-Bold',{align:'right',link:'mailto:devis@pfnettoyage.ch'});
+  txt('www.pfnettoyage.ch',343,734,182,8.9,'#DCE6F0','Helvetica',{align:'right',link:'https://www.pfnettoyage.ch'});
   doc.end();
 };
