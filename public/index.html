@@ -278,7 +278,25 @@ body.pf-entry-active{overflow:hidden}
 }
 .hero .hero-buttons .hero-quote:not(.ghost):hover { background: #dcfaff; }
 </style>
-<style id="pf-single-menu-style">.head .head-inner{position:relative}.head .menu-button{display:flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto}.head .nav{display:none!important;position:absolute;top:100%;right:0;left:auto;width:min(100%,390px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;background:white;padding:10px 16px;border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.head .nav.open{display:flex!important}.head .nav a,.head .nav summary{display:block;padding:12px 8px;font-size:14px;font-weight:800;color:var(--ink);white-space:normal;cursor:pointer}.head .nav>details,.head .nav>a{border-bottom:1px solid var(--line)}.head .nav summary{list-style:none;display:flex;justify-content:space-between;align-items:center}.head .nav summary::-webkit-details-marker{display:none}.head .nav summary:after{content:'+'}.head .nav details[open]>summary:after{content:'−'}.head .nav details>a,.head .nav details>div,.head .nav details>details{margin-left:12px}.head .nav .quick-links-sector-list{max-height:none;overflow:visible;padding:4px 8px}.head .nav .pf-single-quote{background:var(--teal);color:white;text-align:center;border-radius:9px;margin-top:8px}.head .nav summary:focus-visible{outline:3px solid #ffbb65;outline-offset:-2px}@media(max-width:600px){.head .nav{width:100%;max-height:calc(100dvh - 90px)}}</style></head>
+<style id="pf-single-menu-style">.head .head-inner{position:relative}.head .menu-button{display:flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto}.head .nav{display:none!important;position:absolute;top:100%;right:0;left:auto;width:min(100%,390px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;background:white;padding:10px 16px;border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.head .nav.open{display:flex!important}.head .nav a,.head .nav summary{display:block;padding:12px 8px;font-size:14px;font-weight:800;color:var(--ink);white-space:normal;cursor:pointer}.head .nav>details,.head .nav>a{border-bottom:1px solid var(--line)}.head .nav summary{list-style:none;display:flex;justify-content:space-between;align-items:center}.head .nav summary::-webkit-details-marker{display:none}.head .nav summary:after{content:'+'}.head .nav details[open]>summary:after{content:'−'}.head .nav details>a,.head .nav details>div,.head .nav details>details{margin-left:12px}.head .nav .quick-links-sector-list{max-height:none;overflow:visible;padding:4px 8px}.head .nav .pf-single-quote{background:var(--teal);color:white;text-align:center;border-radius:9px;margin-top:8px}.head .nav summary:focus-visible{outline:3px solid #ffbb65;outline-offset:-2px}@media(max-width:600px){.head .nav{width:100%;max-height:calc(100dvh - 90px)}}</style><style id="pf-mobile-layout-20261203">
+@media screen and (max-width:760px){
+.head{background:#fff!important}
+.head .brand strong{color:#102d46!important}
+.head .brand small{color:#08655f!important}
+.head .head-inner{height:auto;min-height:64px;padding-block:6px;gap:8px}
+.head .brand{min-width:0;flex:1}
+.head .brand img{width:52px;height:52px;object-fit:contain}
+.head .brand strong{font-size:clamp(12px,3.6vw,16px)}
+.head .brand small{font-size:clamp(7px,2vw,10px);letter-spacing:.06em}
+.head .menu-button{width:44px;height:44px;flex:0 0 44px;padding:8px}
+.pf-mobile-quick{position:sticky;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.pf-mobile-quick a{min-height:44px;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,3.2vw,13px);line-height:1.25}
+body{padding-bottom:0}
+html{scroll-padding-top:76px;scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.footer{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+</head>
 <body>
 
 <div class="pf-entry" id="pf-entry" role="dialog" aria-modal="true" aria-labelledby="pf-entry-title" hidden>
