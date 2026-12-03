@@ -7,13 +7,13 @@ module.exports = function handler(req, res) {
     return res.status(405).end('Méthode non autorisée');
   }
   res.setHeader('Content-Type','application/pdf');
-  res.setHeader('Content-Disposition','inline; filename="PF-Nettoyage-Dossier-Interventions-Urgentes-Premium.pdf"');
+  res.setHeader('Content-Disposition','inline; filename="PF-Nettoyage-Guide-Interventions-Urgentes.pdf"');
   res.setHeader('Cache-Control','no-cache, no-store, must-revalidate');
   if (req.method === 'HEAD') return res.status(200).end();
 
   const doc = new PDFDocument({
     size:'A4', autoFirstPage:false, margin:0,
-    info:{Title:'Dossier des interventions urgentes - PF Nettoyage',Author:'PF Nettoyage - Facility Services',Subject:'Prestations, conditions et règlement des interventions urgentes'}
+    info:{Title:'Guide des interventions urgentes - PF Nettoyage',Author:'PF Nettoyage - Facility Services',Subject:'Prestations, conditions et règlement des interventions urgentes'}
   });
   doc.pipe(res);
   const W=595.28,H=841.89,L=52,R=543,CW=491;
@@ -31,6 +31,7 @@ module.exports = function handler(req, res) {
     txt(label,L,86,440,9.2,'#D9E2EC','Helvetica');
     rule(785);
     txt('PF NETTOYAGE  |  SUISSE ROMANDE',L,797,340,8,MID,'Helvetica-Bold');
+    txt('VERSION DU 3 DÉCEMBRE 2026',L,813,340,7.2,MID,'Helvetica');
     txt(String(num).padStart(2,'0')+' / 02',477,797,65,8,MID,'Helvetica',{align:'right'});
   }
   function heading(title,y){doc.rect(L,y,3,18).fill(G);txt(title,L+13,y,460,13,N,'Helvetica-Bold');}
@@ -43,7 +44,7 @@ module.exports = function handler(req, res) {
   }
 
   // PAGE 1 - Services et aperçu client
-  pageBase(1,'DOSSIER OFFICIEL  /  PRÉSENTATION DES PRESTATIONS');
+  pageBase(1,'GUIDE DES INTERVENTIONS URGENTES / PRÉSENTATION DES PRESTATIONS');
   txt('INTERVENTIONS URGENTES',L,138,CW,24,N,'Helvetica-Bold');
   txt('Un service prioritaire, une intervention encadrée.',L,174,CW,11,G,'Helvetica-Bold');
   txt('PF Nettoyage propose des interventions urgentes en Suisse romande pour les déménagements, le nettoyage, les fins de bail, les débarras et les évacuations. Les demandes peuvent être transmises 7 jours sur 7, sous réserve de disponibilité, de sécurité et des dispositions légales applicables.',L,210,CW,10.4,INK,'Helvetica',{lineGap:4});
@@ -58,14 +59,14 @@ module.exports = function handler(req, res) {
   txt('Une demande qualifiée d’urgente par le client ne constitue pas automatiquement une urgence légale autorisant le travail de nuit, du dimanche ou des jours fériés.',L+16,677,CW-32,9.6,INK);
 
   // PAGE 2 - Règlement, demandes et contacts
-  pageBase(2,'DOSSIER OFFICIEL  /  CONDITIONS D’INTERVENTION');
+  pageBase(2,'GUIDE DES INTERVENTIONS URGENTES / CONDITIONS D’INTERVENTION');
   txt('RÈGLEMENT & PRISE EN CHARGE',L,138,CW,21,N,'Helvetica-Bold');
   txt('Des règles claires pour chaque intervention.',L,170,CW,10.8,G,'Helvetica-Bold');
   heading('LES 5 CONDITIONS ESSENTIELLES',210);
   const conditions=[
     ['01  DEMANDE PRIORITAIRE','La demande est examinée selon son urgence réelle et les disponibilités de PF Nettoyage.'],
-    ['02  CONFIRMATION OBLIGATOIRE','Aucun déplacement ni créneau n’est garanti sans validation expresse de l’entreprise.'],
-    ['03  TARIFS & DEVIS','L’estimation précise les prestations, le déplacement et les éventuelles majorations avant intervention, dans la mesure du possible.'],
+    ['02  CONFIRMATION OBLIGATOIRE','L’intervention est confirmée après validation des disponibilités par PF Nettoyage et accord du client sur les prestations, le prix et le créneau.'],
+    ['03  TARIFS & DEVIS','Les prestations, les frais de déplacement et les majorations éventuelles sont communiqués au client pour accord avant l’intervention.'],
     ['04  TRAVAIL DE NUIT & DIMANCHE','Les autorisations, dérogations ou exemptions applicables doivent être vérifiées avant toute planification.'],
     ['05  SÉCURITÉ & ACCÈS','Vérification des accès, du stationnement, de la manutention, des équipements et des conditions sur place.']
   ];
