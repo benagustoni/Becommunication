@@ -279,7 +279,55 @@ body.pf-entry-active{overflow:hidden}
 }
 .hero .hero-buttons .hero-quote:not(.ghost):hover { background: #dcfaff; }
 </style>
-<style id="pf-single-menu-style">.head .head-inner{position:relative}.head .menu-button{display:flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto}.head .nav{display:none!important;position:absolute;top:100%;right:0;left:auto;width:min(100%,390px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;background:white;padding:10px 16px;border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.head .nav.open{display:flex!important}.head .nav a,.head .nav summary{display:block;padding:12px 8px;font-size:14px;font-weight:800;color:var(--ink);white-space:normal;cursor:pointer}.head .nav>details,.head .nav>a{border-bottom:1px solid var(--line)}.head .nav summary{list-style:none;display:flex;justify-content:space-between;align-items:center}.head .nav summary::-webkit-details-marker{display:none}.head .nav summary:after{content:'+'}.head .nav details[open]>summary:after{content:'−'}.head .nav details>a,.head .nav details>div,.head .nav details>details{margin-left:12px}.head .nav .quick-links-sector-list{max-height:none;overflow:visible;padding:4px 8px}.head .nav .pf-single-quote{background:var(--teal);color:white;text-align:center;border-radius:9px;margin-top:8px}.head .nav summary:focus-visible{outline:3px solid #ffbb65;outline-offset:-2px}@media(max-width:600px){.head .nav{width:100%;max-height:calc(100dvh - 90px)}}</style><style id="pf-home-light-style">.pf-home-fold{max-width:1120px;margin:12px auto;border:1px solid #d8e3ed;border-radius:12px;background:#fff;color:#102d46}.pf-home-fold>summary{padding:16px 20px;cursor:pointer;font-weight:700}.pf-home-fold>summary:focus-visible,.pf-home-contact a:focus-visible{outline:3px solid #2364a5;outline-offset:3px}.pf-home-fold[open]>summary{border-bottom:1px solid #d8e3ed}.pf-home-contact{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;justify-content:center}.pf-home-contact a{padding:10px 16px;border:1px solid #2364a5;border-radius:8px;color:#174e83;font-weight:700;text-decoration:none}.pf-prestige-panels{grid-template-columns:1fr!important}@media(max-width:600px){.pf-home-fold{margin:10px 14px}.pf-prestige-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pf-prestige-service img{aspect-ratio:16/9;height:auto;object-fit:cover}.pf-prestige-service strong{font-size:.9rem}}</style></head>
+<style id="pf-single-menu-style">.head .head-inner{position:relative}.head .menu-button{display:flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto}.head .nav{display:none!important;position:absolute;top:100%;right:0;left:auto;width:min(100%,390px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;background:white;padding:10px 16px;border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.head .nav.open{display:flex!important}.head .nav a,.head .nav summary{display:block;padding:12px 8px;font-size:14px;font-weight:800;color:var(--ink);white-space:normal;cursor:pointer}.head .nav>details,.head .nav>a{border-bottom:1px solid var(--line)}.head .nav summary{list-style:none;display:flex;justify-content:space-between;align-items:center}.head .nav summary::-webkit-details-marker{display:none}.head .nav summary:after{content:'+'}.head .nav details[open]>summary:after{content:'−'}.head .nav details>a,.head .nav details>div,.head .nav details>details{margin-left:12px}.head .nav .quick-links-sector-list{max-height:none;overflow:visible;padding:4px 8px}.head .nav .pf-single-quote{background:var(--teal);color:white;text-align:center;border-radius:9px;margin-top:8px}.head .nav summary:focus-visible{outline:3px solid #ffbb65;outline-offset:-2px}@media(max-width:600px){.head .nav{width:100%;max-height:calc(100dvh - 90px)}}</style><style id="pf-home-light-style">.pf-home-fold{max-width:1120px;margin:12px auto;border:1px solid #d8e3ed;border-radius:12px;background:#fff;color:#102d46}.pf-home-fold>summary{padding:16px 20px;cursor:pointer;font-weight:700}.pf-home-fold>summary:focus-visible,.pf-home-contact a:focus-visible{outline:3px solid #2364a5;outline-offset:3px}.pf-home-fold[open]>summary{border-bottom:1px solid #d8e3ed}.pf-home-contact{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;justify-content:center}.pf-home-contact a{padding:10px 16px;border:1px solid #2364a5;border-radius:8px;color:#174e83;font-weight:700;text-decoration:none}.pf-prestige-panels{grid-template-columns:1fr!important}@media(max-width:600px){.pf-home-fold{margin:10px 14px}.pf-prestige-services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pf-prestige-service img{aspect-ratio:16/9;height:auto;object-fit:cover}.pf-prestige-service strong{font-size:.9rem}}</style><style id="pf-mobile-compat-20261203">
+html {
+  scroll-padding-top: calc(var(--pf-header-height, 85px) + 12px);
+  scroll-padding-bottom: calc(var(--pf-mobile-bar-height, 0px) + 16px);
+}
+.head .nav {
+  max-height: var(--pf-menu-max-height, calc(100dvh - 180px));
+  scroll-padding-block: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.head .nav a,
+.head .nav summary {
+  min-height: 44px;
+}
+.pf-menu-is-open .floating-cta,
+.pf-menu-is-open .pf-wa-fixed {
+  visibility: hidden;
+  pointer-events: none;
+}
+.pf-phone-help {
+  display: block;
+  color: #9b2924;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.pf-phone-help[hidden] { display: none; }
+input[aria-invalid="true"] { border-color: #b4352c; }
+@media (max-width: 760px) {
+  body { padding-bottom: calc(var(--pf-mobile-bar-height, 72px) + 16px); }
+  .pf-mobile-quick {
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+  .pf-mobile-quick a { min-height: 44px; }
+  .quote-form input,
+  .quote-form select,
+  .quote-form textarea,
+  #tender-upload-form input,
+  #tender-upload-form select,
+  #tender-upload-form textarea {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .commune-option span { overflow-wrap: anywhere; }
+}
+
+</style></head>
 <body>
 
 <div class="pf-entry" id="pf-entry" role="dialog" aria-modal="true" aria-labelledby="pf-entry-title" hidden>
@@ -932,5 +980,131 @@ form.addEventListener('submit',async function(event){
   const entryButton=document.getElementById('pf-entry-button');
   if(entryButton)entryButton.addEventListener('click',()=>document.body.classList.remove('pf-entry-active'),{once:true});
 })();
-</script><script id="pf-prefill-service-2026">(function(){const params=new URLSearchParams(location.search);const wanted=params.get('service');if(!wanted)return;const aliases={'Nettoyage privé et professionnel':'Nettoyage & entretien','Fin et remise de bail':'Nettoyage de fin de bail','Débarras et évacuation':'Débarras & évacuation','Conciergerie et immeubles':"Nettoyage d'immeuble / conciergerie",'Conciergerie & immeubles':"Nettoyage d'immeuble / conciergerie"};const value=aliases[wanted]||wanted;function fill(){const select=document.getElementById('service');if(!select)return;const option=[...select.options].find(o=>o.value===value||o.textContent.trim()===value);if(option){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill,{once:true});else fill();})();</script><nav class="pf-mobile-quick" aria-label="Contacts rapides sur mobile"><a href="tel:+41799670295">☎ Appeler</a><a href="https://wa.me/41799670295?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20www.pfnettoyage.ch" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#devis">✎ Devis gratuit</a></nav><script id="pf-single-menu-behavior">(function(){const nav=document.getElementById('main-nav'),button=document.getElementById('menu-toggle');if(!nav||!button)return;function close(){nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Ouvrir le menu');nav.querySelectorAll('details').forEach(d=>d.open=false)}nav.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)Array.from(d.parentElement.children).filter(x=>x!==d&&x.tagName==='DETAILS').forEach(x=>x.open=false)}));nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!button.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();button.focus()}});button.addEventListener('click',()=>{if(!nav.classList.contains('open'))close()});})();</script><script id="pf-home-light-script">(()=>{function reveal(hash){if(!hash||hash.length<2)return;let id;try{id=decodeURIComponent(hash.slice(1))}catch{return}const target=document.getElementById(id);if(!target)return;let parent=target.closest('details.pf-home-fold');if(parent)parent.open=true;}document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a)reveal(a.getAttribute('href'));},true);window.addEventListener('hashchange',()=>reveal(location.hash));reveal(location.hash);})();</script></body>
+</script><script id="pf-prefill-service-2026">(function(){const params=new URLSearchParams(location.search);const wanted=params.get('service');if(!wanted)return;const aliases={'Nettoyage privé et professionnel':'Nettoyage & entretien','Fin et remise de bail':'Nettoyage de fin de bail','Débarras et évacuation':'Débarras & évacuation','Conciergerie et immeubles':"Nettoyage d'immeuble / conciergerie",'Conciergerie & immeubles':"Nettoyage d'immeuble / conciergerie"};const value=aliases[wanted]||wanted;function fill(){const select=document.getElementById('service');if(!select)return;const option=[...select.options].find(o=>o.value===value||o.textContent.trim()===value);if(option){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill,{once:true});else fill();})();</script><nav class="pf-mobile-quick" aria-label="Contacts rapides sur mobile"><a href="tel:+41799670295">☎ Appeler</a><a href="https://wa.me/41799670295?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20www.pfnettoyage.ch" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#devis">✎ Devis gratuit</a></nav><script id="pf-single-menu-behavior">(function(){const nav=document.getElementById('main-nav'),button=document.getElementById('menu-toggle');if(!nav||!button)return;function close(){nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Ouvrir le menu');nav.querySelectorAll('details').forEach(d=>d.open=false)}nav.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)Array.from(d.parentElement.children).filter(x=>x!==d&&x.tagName==='DETAILS').forEach(x=>x.open=false)}));nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!button.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();button.focus()}});button.addEventListener('click',()=>{if(!nav.classList.contains('open'))close()});})();</script><script id="pf-home-light-script">(()=>{function reveal(hash){if(!hash||hash.length<2)return;let id;try{id=decodeURIComponent(hash.slice(1))}catch{return}const target=document.getElementById(id);if(!target)return;let parent=target.closest('details.pf-home-fold');if(parent)parent.open=true;}document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a)reveal(a.getAttribute('href'));},true);window.addEventListener('hashchange',()=>reveal(location.hash));reveal(location.hash);})();</script><script id="pf-mobile-compat-20261203-script">
+(function () {
+  'use strict';
+
+  function phoneError(value) {
+    const text = value.trim();
+    if (!text) return '';
+    let digits = text.replace(/\D/g, '');
+    if (text.startsWith('00')) digits = digits.slice(2);
+    if (!/^\+?[0-9\s().-]+$/.test(text) || digits.length < 7 || digits.length > 15) {
+      return 'Saisissez un numéro de téléphone valide, par exemple +41 79 967 02 95.';
+    }
+    return '';
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { phoneError };
+    return;
+  }
+
+  function init() {
+    const root = document.documentElement;
+    const menu = document.getElementById('main-nav');
+    const header = document.querySelector('.head');
+    const quickBar = document.querySelector('.pf-mobile-quick');
+    let queued = false;
+
+    function updateLayout() {
+      queued = false;
+      const viewport = window.visualViewport;
+      const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+      const bar = quickBar && quickBar.getBoundingClientRect();
+      const barVisible = bar && bar.height > 0 && bar.top < bottom && bar.bottom > 0;
+      root.style.setProperty('--pf-mobile-bar-height', (barVisible ? bar.height : 0) + 'px');
+      if (header) root.style.setProperty('--pf-header-height', header.getBoundingClientRect().height + 'px');
+      if (!menu) return;
+      const open = menu.classList.contains('open');
+      document.body.classList.toggle('pf-menu-is-open', open);
+      if (open) {
+        const availableBottom = barVisible ? Math.min(bottom, bar.top) : bottom;
+        const availableHeight = Math.max(44, availableBottom - menu.getBoundingClientRect().top - 12);
+        menu.style.setProperty('--pf-menu-max-height', availableHeight + 'px');
+      }
+    }
+
+    function scheduleLayout() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(updateLayout);
+    }
+
+    window.addEventListener('resize', scheduleLayout, { passive: true });
+    window.addEventListener('scroll', scheduleLayout, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', scheduleLayout, { passive: true });
+      window.visualViewport.addEventListener('scroll', scheduleLayout, { passive: true });
+    }
+    if (window.ResizeObserver) {
+      const sizes = new ResizeObserver(scheduleLayout);
+      if (header) sizes.observe(header);
+      if (quickBar) sizes.observe(quickBar);
+    }
+    if (menu) new MutationObserver(scheduleLayout).observe(menu, { attributes: true, attributeFilter: ['class'] });
+    updateLayout();
+
+    const phones = Array.from(document.querySelectorAll('input[type="tel"]'));
+    const helpers = new Map();
+    phones.forEach(function (input, index) {
+      input.setAttribute('inputmode', 'tel');
+      const help = document.createElement('span');
+      help.id = 'pf-phone-help-' + index;
+      help.className = 'pf-phone-help';
+      help.hidden = true;
+      help.setAttribute('aria-live', 'polite');
+      input.insertAdjacentElement('afterend', help);
+      input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), help.id].filter(Boolean).join(' '));
+      helpers.set(input, help);
+      input.addEventListener('input', function () { validatePhone(input, !help.hidden); });
+      input.addEventListener('change', function () { validatePhone(input, true); });
+      input.addEventListener('blur', function () { validatePhone(input, true); });
+      validatePhone(input, false);
+    });
+    document.querySelectorAll('input[type="email"]').forEach(function (input) {
+      input.setAttribute('inputmode', 'email');
+      input.setAttribute('autocapitalize', 'none');
+    });
+
+    function validatePhone(input, show) {
+      const error = phoneError(input.value);
+      const help = helpers.get(input);
+      input.setCustomValidity(error);
+      help.textContent = error;
+      help.hidden = !show || !error;
+      if (show && error) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      return !error;
+    }
+
+    // Document capture runs before the existing form handlers can send a request.
+    document.addEventListener('submit', function (event) {
+      const form = event.target;
+      const fields = phones.filter(function (input) { return input.form === form; });
+      const valid = fields.map(function (input) { return validatePhone(input, true); }).every(Boolean);
+      if (valid) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const invalid = form.querySelector(':invalid');
+      if (!invalid) return;
+      const fold = invalid.closest('details.pf-home-fold');
+      if (fold) fold.open = true;
+      invalid.focus({ preventScroll: true });
+      invalid.reportValidity();
+      requestAnimationFrame(function () { invalid.scrollIntoView({ block: 'center', behavior: 'auto' }); });
+    }, true);
+
+    document.addEventListener('reset', function (event) {
+      queueMicrotask(function () {
+        phones.filter(function (input) { return input.form === event.target; }).forEach(function (input) { validatePhone(input, false); });
+      });
+    }, true);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
+
+</script></body>
 </html>
