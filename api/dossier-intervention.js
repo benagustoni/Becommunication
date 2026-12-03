@@ -31,7 +31,7 @@ module.exports = function handler(req, res) {
     txt(label,L,86,440,9.2,'#D9E2EC','Helvetica');
     rule(785);
     txt('PF NETTOYAGE  |  SUISSE ROMANDE',L,797,340,8,MID,'Helvetica-Bold');
-    txt('VERSION DU 3 DÉCEMBRE 2026 - V2',L,813,340,7.2,MID,'Helvetica');
+    txt('VERSION DU 3 DÉCEMBRE 2026 - V3',L,813,340,7.2,MID,'Helvetica');
     txt(String(num).padStart(2,'0')+' / 02',477,797,65,8,MID,'Helvetica',{align:'right'});
   }
   function heading(title,y){doc.rect(L,y,3,18).fill(G);txt(title,L+13,y,460,13,N,'Helvetica-Bold');}
@@ -51,9 +51,10 @@ module.exports = function handler(req, res) {
   txt('BESOIN D’UNE INTERVENTION RAPIDE ?',L+16,209,CW-32,14,WHITE,'Helvetica-Bold');
   txt('TÉLÉPHONE',L+16,235,210,8.8,'#D5E7F7','Helvetica-Bold');
   txt('+41 79 967 02 95',L+16,251,218,16,WHITE,'Helvetica-Bold',{link:'tel:+41799670295'});
-  txt('Contacter par WhatsApp',300,236,225,10.8,WHITE,'Helvetica-Bold',{link:'https://wa.me/41799670295'});
-  txt('devis@pfnettoyage.ch',300,258,225,11,WHITE,'Helvetica-Bold',{link:'mailto:devis@pfnettoyage.ch'});
-  txt('Demandes possibles 7j/7. Intervention après confirmation.',L+16,287,CW-32,9.8,'#DCE6F0');
+  txt('Contacter par WhatsApp',300,233,225,10.8,WHITE,'Helvetica-Bold',{link:'https://wa.me/41799670295'});
+  txt('E-mail : pfnettoyage@gmail.com',300,253,225,9.8,WHITE,'Helvetica-Bold',{link:'mailto:pfnettoyage@gmail.com'});
+  txt('Devis : devis@pfnettoyage.ch',300,271,225,9.8,WHITE,'Helvetica-Bold',{link:'mailto:devis@pfnettoyage.ch'});
+  txt('Demandes possibles 7j/7. Intervention après confirmation.',L+16,291,CW-32,9.8,'#DCE6F0');
   txt('Nettoyage, fin de bail, débarras, évacuation et déménagement en Suisse romande. Des prestations peuvent être combinées selon votre besoin, sous réserve de disponibilité et de sécurité.',L,329,CW,10.2,INK,'Helvetica',{lineGap:3});
   heading('SITUATIONS PRISES EN CHARGE',380);
   row('Fin de bail imminente','État des lieux proche ou remise rapide des clés.',410);
@@ -102,7 +103,7 @@ module.exports = function handler(req, res) {
   txt('CONTACT PRIORITAIRE',L+15,706,160,9.2,'#D5E7F7','Helvetica-Bold');
   txt('+41 79 967 02 95',L+15,724,190,11.1,WHITE,'Helvetica-Bold',{link:'tel:+41799670295'});
   txt('WhatsApp',265,724,70,10.3,WHITE,'Helvetica-Bold',{link:'https://wa.me/41799670295'});
-  txt('devis@pfnettoyage.ch',343,716,182,9.3,WHITE,'Helvetica-Bold',{align:'right',link:'mailto:devis@pfnettoyage.ch'});
+  txt('pfnettoyage@gmail.com',343,716,182,9.3,WHITE,'Helvetica-Bold',{align:'right',link:'mailto:pfnettoyage@gmail.com'});
   txt('www.pfnettoyage.ch',343,734,182,8.9,'#DCE6F0','Helvetica',{align:'right',link:'https://www.pfnettoyage.ch'});
   doc.end();
 };
