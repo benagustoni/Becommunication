@@ -1,0 +1,18 @@
+name: Catalogue 2027 - tests
+on:
+  push:
+    branches: [catalogue-2027-preparation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/catalogue-2027.test.cjs
+      - run: node -e "const c=require('./docs/catalogue-2027/tarifs-publics-projet.json');const a=require('node:assert/strict');a.equal(c.services.length,14);a.equal(new Set(c.services.map(s=>s.code)).size,14);a.equal(c.publicationAllowed,false);a.ok(c.services.every(s=>Number.isFinite(s.standardRateFrom)&&s.standardRateFrom>0&&s.status==='pending_validation'))"
