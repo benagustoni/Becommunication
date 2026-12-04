@@ -1,0 +1,97 @@
+{
+  "reference": "PF-TAR-2027-001",
+  "version": "10.0",
+  "status": "draft",
+  "publicationAllowed": false,
+  "effectiveDateProposed": "2027-01-01",
+  "currency": "CHF",
+  "unit": "hour_per_worker",
+  "taxTreatment": "pending_validation",
+  "services": [
+    {
+      "code": "PF-NET",
+      "label": "Nettoyage général",
+      "standardRateFrom": 45,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-CON",
+      "label": "Conciergerie",
+      "standardRateFrom": 45,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-EXT",
+      "label": "Entretien extérieur",
+      "standardRateFrom": 48,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-JAR",
+      "label": "Espaces verts",
+      "standardRateFrom": 50,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-VIT",
+      "label": "Vitres",
+      "standardRateFrom": 50,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-BAIL",
+      "label": "Fin de bail",
+      "standardRateFrom": 55,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-CHA",
+      "label": "Nettoyage de chantier",
+      "standardRateFrom": 60,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-REN",
+      "label": "Rénovation légère",
+      "standardRateFrom": 65,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-BAT",
+      "label": "Petits travaux du bâtiment",
+      "standardRateFrom": 65,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-DEB",
+      "label": "Débarras",
+      "standardRateFrom": 65,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-DEM",
+      "label": "Déménagement",
+      "standardRateFrom": 65,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-IND",
+      "label": "Nettoyage industriel",
+      "standardRateFrom": 65,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-PEI",
+      "label": "Peinture",
+      "standardRateFrom": 70,
+      "status": "pending_validation"
+    },
+    {
+      "code": "PF-COO",
+      "label": "Coordination des travaux",
+      "standardRateFrom": 85,
+      "status": "pending_validation"
+    }
+  ],
+  "notes": "Tarifs proposés, non approuvés. Ne pas afficher ni utiliser pour facturer. Activités nouvelles soumises à validation des compétences, assurances et CCT."
+}
