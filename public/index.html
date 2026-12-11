@@ -345,6 +345,13 @@ input[aria-invalid="true"] { border-color: #b4352c; }
   .pf-other-fields { grid-template-columns: 1fr; }
 }
 
+</style><style id="pf-client-accessibility-2027">
+:where(a,button,summary,input,select,textarea):focus-visible{outline:3px solid #138bd4;outline-offset:3px}
+:where(input,select,textarea){max-width:100%}
+:where(h1,h2,h3){overflow-wrap:break-word}
+main [id]{scroll-margin-top:110px}
+@media(max-width:760px){.hero-buttons{gap:12px}.hero-buttons .btn{min-height:48px}.head .nav a,.head .nav summary{min-height:44px}.pf-mobile-quick a{overflow-wrap:anywhere}main [id]{scroll-margin-top:90px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style></head>
 <body>
 
